@@ -1,4 +1,2 @@
 # TheGymBros
-um gym
-hye lol
-yooo
+Personal Trainer Workout Plan & Health Progress Management System 
