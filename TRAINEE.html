@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheGymBros — Trainee Workspace</title>
+    <meta
+      name="description"
+      content="Logged-in trainee dashboard on TheGymBros to find a community trainer and post workout progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="TRAINEE.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="../HOMEPAGE.html" class="brand-wordmark">TheGymBros</a>
+
+          <nav aria-label="Trainee navigation" class="header-nav">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#find-trainer" class="nav-link">Find Trainer</a>
+            <a href="#progress" class="nav-link">Post Progress</a>
+          </nav>
+
+          <div class="header-action">
+            <span class="user-session-label">
+              <span id="trainee-name">Alex Rivera</span> · <span class="user-role-meta">Trainee</span>
+            </span>
+            <a href="../HOMEPAGE.html" id="logout-link" class="btn btn-outline btn-sm">Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="site-main">
+        <!-- 1. Trainee Overview -->
+        <section id="overview" aria-labelledby="overview-heading" class="overview-section">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Trainee Account · Zero Platform Fees</p>
+              <h1 id="overview-heading" class="hero-title">Train, Track &amp; Match With a Trainer</h1>
+              <p class="hero-lead">
+                Browse community trainers who fit your goal, send a free match request, and log your weekly training progress.
+              </p>
+            </div>
+
+            <div class="three-card-grid">
+              <article class="minimal-card">
+                <span class="stat-label">01. Active Focus</span>
+                <p class="stat-value" id="stat-goal">Muscle &amp; Strength</p>
+                <p class="card-copy">Update or match based on Fat Loss, Muscle, or Endurance.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">02. Trainer Network</span>
+                <p class="stat-value font-mono"><span id="stat-requests">1</span> Connected</p>
+                <p class="card-copy">View your trainer in charge or connect with more community mentors.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">03. Progress Updates</span>
+                <p class="stat-value font-mono"><span id="stat-posts">2</span> Logged</p>
+                <p class="card-copy">Track weights, reps, diet consistency, and stamina notes.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Find a Trainer & Trainer Network -->
+        <section id="find-trainer" aria-labelledby="trainer-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="network-block">
+              <div class="section-intro-compact">
+                <p class="eyebrow">Active Mentorship · Your Network</p>
+                <h2 class="section-title">Trainer in Charge &amp; Network</h2>
+              </div>
+
+              <div class="three-card-grid" id="network-grid">
+                <article class="trainer-card trainer-card-active" data-network-card="alex">
+                  <div class="trainer-card-head">
+                    <div class="trainer-avatar-frame">
+                      <img
+                        src="../images/trainer-alex.jpg"
+                        alt="Portrait of trainer in charge Alex Carter"
+                        referrerpolicy="no-referrer"
+                        class="media-cover js-resilient-img"
+                        data-fallback-label="Alex Carter"
+                      />
+                    </div>
+                    <div>
+                      <h3 class="card-title">Alex Carter</h3>
+                      <p class="trainer-meta">Trainer in Charge · Muscle</p>
+                      <p class="trainer-submeta">Connected · Free Community</p>
+                    </div>
+                  </div>
+                  <p class="card-copy">
+                    Guiding your current squat, bench press, and lat pulldown progression.
+                  </p>
+                  <div class="trainer-card-foot">
+                    <span class="trainer-availability font-mono">Next: Fri 6:00 PM</span>
+                    <button type="button" class="btn btn-outline btn-sm" data-disconnect-trainer="alex">Disconnect</button>
+                  </div>
+                </article>
+              </div>
+
+              <div id="network-empty" class="empty-state is-hidden">
+                <p class="card-copy">You haven't connected with a trainer yet. Pick one from the directory below.</p>
+              </div>
+            </div>
+
+            <div class="network-divider"></div>
+
+            <div class="section-head-row">
+              <div>
+                <p class="eyebrow">Community Directory · 100% Free</p>
+                <h2 id="trainer-heading" class="section-title">Find a Trainer</h2>
+              </div>
+
+              <div class="filter-toolbar">
+                <div class="goal-filter-group" id="trainer-goal-filter" role="tablist" aria-label="Filter trainers by goal">
+                  <button type="button" role="tab" aria-selected="true" class="filter-btn is-active" data-goal-filter="all">All</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="fat-loss">Fat Loss</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="muscle">Muscle</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="endurance">Endurance</button>
+                </div>
+
+                <input
+                  id="trainer-search"
+                  type="search"
+                  placeholder="Search name or style..."
+                  aria-label="Search trainers"
+                  class="search-input"
+                />
+              </div>
+            </div>
+
+            <div class="three-card-grid" id="trainer-grid">
+              <article class="trainer-card" data-trainer-id="alex" data-goal="muscle" data-search="alex carter muscle strength squat bench lat pulldown hypertrophy">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      src="../images/trainer-alex.jpg"
+                      alt="Portrait of community trainer Alex Carter"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Alex Carter"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title">Alex Carter</h3>
+                    <p class="trainer-meta">Muscle · Compound Lifts</p>
+                    <p class="trainer-submeta">In-person or Video · Free</p>
+                  </div>
+                </div>
+                <p class="card-copy">
+                  Helps beginners dial in squat, bench press, lat pulldown, and progressive overload form.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Mon / Wed / Fri</span>
+                  <button type="button" class="btn btn-accent btn-sm match-btn" data-match-trainer="alex">Request Match</button>
+                </div>
+              </article>
+
+              <article class="trainer-card" data-trainer-id="maya" data-goal="fat-loss" data-search="maya lin fat loss calorie deficit protein steps nutrition">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      src="../images/trainer-maya.jpg"
+                      alt="Portrait of community trainer Maya Lin"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Maya Lin"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title">Maya Lin</h3>
+                    <p class="trainer-meta">Fat Loss · Calorie &amp; Protein</p>
+                    <p class="trainer-submeta">Remote Check-ins · Free</p>
+                  </div>
+                </div>
+                <p class="card-copy">
+                  Guides sustainable calorie deficits, high-protein meal habits, and daily step goals.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Tue / Thu / Sat</span>
+                  <button type="button" class="btn btn-accent btn-sm match-btn" data-match-trainer="maya">Request Match</button>
+                </div>
+              </article>
+
+              <article class="trainer-card" data-trainer-id="dan" data-goal="endurance" data-search="dan reyes endurance cardio zone 2 running rowing electrolytes stamina">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      src="../images/trainer-dan.jpg"
+                      alt="Portrait of community trainer Dan Reyes"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Dan Reyes"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title">Dan Reyes</h3>
+                    <p class="trainer-meta">Endurance · Zone 2 &amp; Intervals</p>
+                    <p class="trainer-submeta">Track or Remote · Free</p>
+                  </div>
+                </div>
+                <p class="card-copy">
+                  Builds weekly aerobic stamina, interval pacing, and smart carb plus electrolyte fueling.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Daily Mornings</span>
+                  <button type="button" class="btn btn-accent btn-sm match-btn" data-match-trainer="dan">Request Match</button>
+                </div>
+              </article>
+            </div>
+
+            <div id="trainer-empty" class="empty-state is-hidden">
+              <p class="card-copy">No trainers match that filter right now.</p>
+              <button type="button" id="reset-trainer-filters" class="btn btn-outline btn-sm">Reset Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Post Progress -->
+        <section id="progress" aria-labelledby="progress-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Training Journal · Weekly Log</p>
+              <h2 id="progress-heading" class="section-title">Post Your Progress</h2>
+            </div>
+
+            <div class="progress-split">
+              <form id="progress-form" class="minimal-card progress-form-card" novalidate>
+                <h3 class="card-title">New Progress Entry</h3>
+
+                <div>
+                  <span class="field-label">Category</span>
+                  <div class="three-col-fields" id="progress-category-switch">
+                    <button type="button" class="goal-toggle-btn is-selected" data-progress-cat="Workout">Workout</button>
+                    <button type="button" class="goal-toggle-btn" data-progress-cat="Diet">Diet</button>
+                    <button type="button" class="goal-toggle-btn" data-progress-cat="Endurance">Endurance</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="progress-title" class="field-label">Headline</label>
+                  <input
+                    id="progress-title"
+                    type="text"
+                    required
+                    placeholder="e.g., Hit 60kg Squats for 3 sets of 8"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="progress-metric" class="field-label">Key Metric (optional)</label>
+                  <input
+                    id="progress-metric"
+                    type="text"
+                    placeholder="e.g., 68.4 kg · 45 min · 2,150 kcal"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="progress-note" class="field-label">Notes</label>
+                  <textarea
+                    id="progress-note"
+                    rows="3"
+                    required
+                    placeholder="Share how the session felt, energy levels, or form wins..."
+                    class="field-textarea"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for="progress-image" class="field-label">Progress Photo (optional)</label>
+                  <input id="progress-image" type="file" accept="image/*" class="field-file-input" />
+                  <div id="progress-image-preview-wrap" class="image-preview-wrap is-hidden">
+                    <img id="progress-image-preview" src="" alt="Selected progress preview" class="image-preview-thumb" />
+                    <button type="button" id="clear-progress-image" class="remove-post-btn">Remove photo</button>
+                  </div>
+                </div>
+
+                <p id="progress-error" role="alert" class="form-error is-hidden"></p>
+
+                <div class="progress-form-foot">
+                  <span class="muted-note">Saved locally in your browser.</span>
+                  <button type="submit" class="btn btn-accent btn-sm">Post Progress</button>
+                </div>
+              </form>
+
+              <div class="progress-feed-col">
+                <div class="progress-feed-head">
+                  <h3 class="topic-subhead">Recent Progress Feed</h3>
+                </div>
+
+                <div id="progress-feed" class="progress-feed-list">
+                  <article class="progress-post-card" data-seed-post="true">
+                    <div class="progress-post-top">
+                      <span class="progress-meta">Workout · Today</span>
+                      <span class="progress-metric font-mono">60 kg × 8 reps</span>
+                    </div>
+                    <h4 class="card-title">Squats &amp; Lat Pulldown Session</h4>
+                    <p class="card-copy">
+                      Added 2.5 kg to squats with clean depth and kept biceps curls strict at the end.
+                    </p>
+                  </article>
+
+                  <article class="progress-post-card" data-seed-post="true">
+                    <div class="progress-post-top">
+                      <span class="progress-meta">Diet · 2 days ago</span>
+                      <span class="progress-metric font-mono">145g Protein · 2,200 kcal</span>
+                    </div>
+                    <h4 class="card-title">Hit Protein Target All Week</h4>
+                    <p class="card-copy">
+                      Kept calories consistent and added carbs plus electrolytes before evening cardio.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Clean Spacious Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a href="../HOMEPAGE.html" class="footer-wordmark">TheGymBros</a>
+              <p class="footer-tagline">
+                Free fitness mentor-mentee community. Match with trainers and track progress with zero platform fees.
+              </p>
+            </div>
+
+            <nav aria-label="Footer navigation" class="footer-links">
+              <a href="#overview">Overview</a>
+              <a href="#find-trainer">Find Trainer</a>
+              <a href="#progress">Post Progress</a>
+              <a href="../HOMEPAGE.html" id="footer-logout-link">Log Out</a>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="footer-copy">© 2026 TheGymBros · Trainee Workspace</span>
+            <span class="footer-copy">Any external coaching or training stays strictly self-arranged.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Home button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="TRAINEE.js" defer></script>
+  </body>
+</html>
