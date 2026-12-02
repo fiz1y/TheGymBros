@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheGymBros — Trainer Workspace</title>
+    <meta
+      name="description"
+      content="Logged-in trainer dashboard on TheGymBros to manage trainees in charge, publish workout plans, and track trainee progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="TRAINER.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="../HOMEPAGE.html" class="brand-wordmark">TheGymBros</a>
+
+          <nav aria-label="Trainer navigation" class="header-nav">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#trainees" class="nav-link">Trainee Network</a>
+            <a href="#workout-plan" class="nav-link">Workout Plan</a>
+            <a href="#track-progress" class="nav-link">Track Progress</a>
+          </nav>
+
+          <div class="header-action">
+            <span class="user-session-label">
+              <span id="trainer-name">Alex Carter</span> · <span class="user-role-meta">Trainer</span>
+            </span>
+            <a href="../HOMEPAGE.html" id="logout-link" class="btn btn-outline btn-sm">Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="site-main">
+        <!-- 1. Trainer Overview -->
+        <section id="overview" aria-labelledby="overview-heading" class="overview-section">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Trainer Account · Zero Platform Fees</p>
+              <h1 id="overview-heading" class="hero-title">Coach, Plan &amp; Track Trainee Progress</h1>
+              <p class="hero-lead">
+                Manage the trainees in your network, suggest structured workout or diet plans, and review their weekly training progress.
+              </p>
+            </div>
+
+            <div class="three-card-grid">
+              <article class="minimal-card">
+                <span class="stat-label">01. Coaching Focus</span>
+                <p class="stat-value" id="stat-specialty">Muscle &amp; Strength</p>
+                <p class="card-copy">Mentor community trainees across Muscle, Fat Loss, or Endurance.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">02. Trainee Network</span>
+                <p class="stat-value font-mono"><span id="stat-trainees">2</span> Active</p>
+                <p class="card-copy">View trainees in your charge or accept new match requests below.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">03. Workout Plans</span>
+                <p class="stat-value font-mono"><span id="stat-plans">2</span> Published</p>
+                <p class="card-copy">Share sets, reps, diet notes, and exercise form photos.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Trainee in Charge & Network -->
+        <section id="trainees" aria-labelledby="trainees-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="network-block">
+              <div class="section-intro-compact">
+                <p class="eyebrow">Active Roster · Your Mentorship</p>
+                <h2 class="section-title">Trainee in Charge &amp; Network</h2>
+              </div>
+
+              <div class="three-card-grid" id="network-grid"></div>
+
+              <div id="network-empty" class="empty-state is-hidden">
+                <p class="card-copy">You don't have any trainees in your network yet. Accept a trainee from the directory below.</p>
+              </div>
+            </div>
+
+            <div class="network-divider"></div>
+
+            <div class="section-head-row">
+              <div>
+                <p class="eyebrow">Community Requests · 100% Free</p>
+                <h2 id="trainees-heading" class="section-title">Trainee Network Directory</h2>
+              </div>
+
+              <div class="filter-toolbar">
+                <div class="goal-filter-group" id="trainee-goal-filter" role="tablist" aria-label="Filter trainees by goal">
+                  <button type="button" role="tab" aria-selected="true" class="filter-btn is-active" data-goal-filter="all">All</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="fat-loss">Fat Loss</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="muscle">Muscle</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="endurance">Endurance</button>
+                </div>
+
+                <input
+                  id="trainee-search"
+                  type="search"
+                  placeholder="Search trainee or goal..."
+                  aria-label="Search trainees"
+                  class="search-input"
+                />
+              </div>
+            </div>
+
+            <div class="three-card-grid" id="trainee-grid">
+              <article class="trainer-card" data-trainee-id="jordan" data-goal="muscle" data-search="jordan lee muscle squat bench progressive overload strength">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      src="../images/trainee-jordan.jpg"
+                      alt="Portrait of community trainee Jordan Lee"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Jordan Lee"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title">Jordan Lee</h3>
+                    <p class="trainer-meta">Muscle · Upper / Lower Split</p>
+                    <p class="trainer-submeta">In-person or Video · Free</p>
+                  </div>
+                </div>
+                <p class="card-copy">
+                  Beginner lifter looking to improve squat form, bench press numbers, and weekly recovery.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Mon / Wed / Fri</span>
+                  <button type="button" class="btn btn-accent btn-sm match-btn" data-accept-trainee="jordan">Accept Trainee</button>
+                </div>
+              </article>
+
+              <article class="trainer-card" data-trainee-id="sara" data-goal="fat-loss" data-search="sara chen fat loss calorie deficit protein steps nutrition">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      src="../images/trainee-sara.jpg"
+                      alt="Portrait of community trainee Sara Chen"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Sara Chen"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title">Sara Chen</h3>
+                    <p class="trainer-meta">Fat Loss · Nutrition &amp; Steps</p>
+                    <p class="trainer-submeta">Remote Check-ins · Free</p>
+                  </div>
+                </div>
+                <p class="card-copy">
+                  Focused on steady fat loss with 3 full-body dumbbell days and simple high-protein meals.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Tue / Thu / Sat</span>
+                  <button type="button" class="btn btn-accent btn-sm match-btn" data-accept-trainee="sara">Accept Trainee</button>
+                </div>
+              </article>
+
+              <article class="trainer-card" data-trainee-id="leo" data-goal="endurance" data-search="leo vance endurance running zone 2 cardio stamina 10k">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      src="../images/trainee-leo.jpg"
+                      alt="Portrait of community trainee Leo Vance"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Leo Vance"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title">Leo Vance</h3>
+                    <p class="trainer-meta">Endurance · Zone 2 &amp; 10K Prep</p>
+                    <p class="trainer-submeta">Track or Remote · Free</p>
+                  </div>
+                </div>
+                <p class="card-copy">
+                  Training for a first 10K while keeping leg strength and pre-run fueling balanced.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Daily Mornings</span>
+                  <button type="button" class="btn btn-accent btn-sm match-btn" data-accept-trainee="leo">Accept Trainee</button>
+                </div>
+              </article>
+            </div>
+
+            <div id="trainee-empty" class="empty-state is-hidden">
+              <p class="card-copy">No trainees match that filter right now.</p>
+              <button type="button" id="reset-trainee-filters" class="btn btn-outline btn-sm">Reset Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Workout Plan Space -->
+        <section id="workout-plan" aria-labelledby="plan-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Workout Plan Space · Coaching Suggestions</p>
+              <h2 id="plan-heading" class="section-title">Suggest a Workout Plan</h2>
+            </div>
+
+            <div class="progress-split">
+              <form id="plan-form" class="minimal-card progress-form-card" novalidate>
+                <h3 class="card-title">New Workout Suggestion</h3>
+
+                <div>
+                  <span class="field-label">Category</span>
+                  <div class="three-col-fields" id="plan-category-switch">
+                    <button type="button" class="goal-toggle-btn is-selected" data-plan-cat="Workout">Workout</button>
+                    <button type="button" class="goal-toggle-btn" data-plan-cat="Diet">Diet</button>
+                    <button type="button" class="goal-toggle-btn" data-plan-cat="Endurance">Endurance</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="plan-trainee" class="field-label">Assign to Trainee</label>
+                  <select id="plan-trainee" class="field-input">
+                    <option value="">No accepted trainees yet</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="plan-title" class="field-label">Plan Headline</label>
+                  <input
+                    id="plan-title"
+                    type="text"
+                    required
+                    placeholder="e.g., Push Day · Bench, OHP &amp; Dips"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="plan-metric" class="field-label">Sets, Reps or Target (optional)</label>
+                  <input
+                    id="plan-metric"
+                    type="text"
+                    placeholder="e.g., 4 × 8 reps · 90s rest · 55 min"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="plan-note" class="field-label">Exercises &amp; Coaching Notes</label>
+                  <textarea
+                    id="plan-note"
+                    rows="3"
+                    required
+                    placeholder="List suggested exercises, warm-up sets, form cues, or meal targets..."
+                    class="field-textarea"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for="plan-image" class="field-label">Reference Photo / Form Guide (optional)</label>
+                  <input id="plan-image" type="file" accept="image/*" class="field-file-input" />
+                  <div id="plan-image-preview-wrap" class="image-preview-wrap is-hidden">
+                    <img id="plan-image-preview" src="" alt="Selected plan preview" class="image-preview-thumb" />
+                    <button type="button" id="clear-plan-image" class="remove-post-btn">Remove photo</button>
+                  </div>
+                </div>
+
+                <p id="plan-error" role="alert" class="form-error is-hidden"></p>
+
+                <div class="progress-form-foot">
+                  <span class="muted-note">Saved locally in your browser.</span>
+                  <button type="submit" class="btn btn-accent btn-sm">Publish Plan</button>
+                </div>
+              </form>
+
+              <div class="progress-feed-col">
+                <div class="progress-feed-head">
+                  <h3 class="topic-subhead">Suggested Workout Plans</h3>
+                </div>
+
+                <div id="plan-feed" class="progress-feed-list">
+                  <article class="progress-post-card" data-seed-plan="true">
+                    <div class="progress-post-top">
+                      <span class="progress-meta">Workout · For Jordan Lee · Today</span>
+                      <span class="progress-metric font-mono">4 × 8 reps · 90s rest</span>
+                    </div>
+                    <h4 class="card-title">Lower Body Strength &amp; Squat Progression</h4>
+                    <p class="card-copy">
+                      Warm up with 2 light sets, then hit Barbell Back Squat 4×8, Romanian Deadlift 3×10, and Walking Lunges 3×12 per leg. Keep brace tight out of the bottom.
+                    </p>
+                  </article>
+
+                  <article class="progress-post-card" data-seed-plan="true">
+                    <div class="progress-post-top">
+                      <span class="progress-meta">Diet · For Sara Chen · Yesterday</span>
+                      <span class="progress-metric font-mono">1,850 kcal · 135g Protein</span>
+                    </div>
+                    <h4 class="card-title">High-Protein Lunch &amp; Step Target Plan</h4>
+                    <p class="card-copy">
+                      Aim for 35g+ protein per main meal, pair afternoon coffee with fruit or Greek yogurt, and keep a 20-minute evening walk to lock in 9,000 daily steps.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Track Trainee Progress -->
+        <section id="track-progress" aria-labelledby="track-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-head-row">
+              <div>
+                <p class="eyebrow">Trainee Check-Ins · Weekly Review</p>
+                <h2 id="track-heading" class="section-title">Track Trainee Progress</h2>
+              </div>
+
+              <div class="filter-toolbar">
+                <div class="goal-filter-group" id="progress-trainee-filter" role="tablist" aria-label="Filter progress by trainee">
+                  <button type="button" role="tab" aria-selected="true" class="filter-btn is-active" data-track-filter="all">All Trainees</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-track-filter="jordan">Jordan Lee</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-track-filter="sara">Sara Chen</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-track-filter="leo">Leo Vance</button>
+                </div>
+
+                <input
+                  id="progress-search"
+                  type="search"
+                  placeholder="Filter logs or exercise..."
+                  aria-label="Filter trainee progress logs"
+                  class="search-input"
+                />
+              </div>
+            </div>
+
+            <div class="two-card-grid" id="track-progress-grid">
+              <article
+                class="track-card"
+                data-log-id="log-jordan-1"
+                data-trainee-key="jordan"
+                data-search="jordan lee workout back squat lat pulldown 65 kg 8 reps form cues"
+              >
+                <div class="track-card-body">
+                  <div class="track-trainee-head">
+                    <div class="track-trainee-id">
+                      <div class="track-avatar-sm">
+                        <img
+                          src="../images/trainee-jordan.jpg"
+                          alt="Portrait of Jordan Lee"
+                          referrerpolicy="no-referrer"
+                          class="media-cover js-resilient-img"
+                          data-fallback-label="Jordan Lee"
+                        />
+                      </div>
+                      <div>
+                        <p class="track-trainee-name">Jordan Lee</p>
+                        <span class="progress-meta">Workout · Today</span>
+                      </div>
+                    </div>
+                    <span class="progress-metric font-mono">65 kg × 8 reps</span>
+                  </div>
+                  <h3 class="card-title">Back Squat &amp; Lat Pulldown Check-In</h3>
+                  <p class="card-copy">
+                    Added 2.5 kg to squats following Tuesday form cues. Lower back stayed solid on all 3 working sets.
+                  </p>
+                </div>
+                <div class="coach-feedback-box">
+                  <form class="coach-feedback-form" data-feedback-form="log-jordan-1">
+                    <input
+                      type="text"
+                      class="field-input"
+                      placeholder="Write coach feedback or next target..."
+                      aria-label="Coach feedback for Jordan Lee"
+                    />
+                    <button type="submit" class="btn btn-dark btn-sm">Send Note</button>
+                  </form>
+                </div>
+              </article>
+
+              <article
+                class="track-card"
+                data-log-id="log-sara-1"
+                data-trainee-key="sara"
+                data-search="sara chen diet protein calorie step goals 138g 1860 kcal greek yogurt"
+              >
+                <div class="track-card-body">
+                  <div class="track-trainee-head">
+                    <div class="track-trainee-id">
+                      <div class="track-avatar-sm">
+                        <img
+                          src="../images/trainee-sara.jpg"
+                          alt="Portrait of Sara Chen"
+                          referrerpolicy="no-referrer"
+                          class="media-cover js-resilient-img"
+                          data-fallback-label="Sara Chen"
+                        />
+                      </div>
+                      <div>
+                        <p class="track-trainee-name">Sara Chen</p>
+                        <span class="progress-meta">Diet · Yesterday</span>
+                      </div>
+                    </div>
+                    <span class="progress-metric font-mono">138g Protein · 1,860 kcal</span>
+                  </div>
+                  <h3 class="card-title">Hit Calorie &amp; Step Goals 5 Days Straight</h3>
+                  <p class="card-copy">
+                    Swapped afternoon snacks for Greek yogurt and berries. Energy during dumbbell sessions felt much steadier.
+                  </p>
+                </div>
+                <div class="coach-feedback-box">
+                  <form class="coach-feedback-form" data-feedback-form="log-sara-1">
+                    <input
+                      type="text"
+                      class="field-input"
+                      placeholder="Write coach feedback or next target..."
+                      aria-label="Coach feedback for Sara Chen"
+                    />
+                    <button type="submit" class="btn btn-dark btn-sm">Send Note</button>
+                  </form>
+                </div>
+              </article>
+
+              <article
+                class="track-card"
+                data-log-id="log-leo-1"
+                data-trainee-key="leo"
+                data-search="leo vance endurance zone 2 aerobic run 7.5 km 142 bpm electrolytes"
+              >
+                <div class="track-card-body">
+                  <div class="track-trainee-head">
+                    <div class="track-trainee-id">
+                      <div class="track-avatar-sm">
+                        <img
+                          src="../images/trainee-leo.jpg"
+                          alt="Portrait of Leo Vance"
+                          referrerpolicy="no-referrer"
+                          class="media-cover js-resilient-img"
+                          data-fallback-label="Leo Vance"
+                        />
+                      </div>
+                      <div>
+                        <p class="track-trainee-name">Leo Vance</p>
+                        <span class="progress-meta">Endurance · 2 days ago</span>
+                      </div>
+                    </div>
+                    <span class="progress-metric font-mono">7.5 km · 142 bpm avg</span>
+                  </div>
+                  <h3 class="card-title">Morning Zone 2 Aerobic Run</h3>
+                  <p class="card-copy">
+                    Held conversational pace for 46 minutes with zero knee stiffness. Took electrolytes 20 minutes beforehand.
+                  </p>
+                </div>
+                <div class="coach-feedback-box">
+                  <form class="coach-feedback-form" data-feedback-form="log-leo-1">
+                    <input
+                      type="text"
+                      class="field-input"
+                      placeholder="Write coach feedback or next target..."
+                      aria-label="Coach feedback for Leo Vance"
+                    />
+                    <button type="submit" class="btn btn-dark btn-sm">Send Note</button>
+                  </form>
+                </div>
+              </article>
+
+              <article
+                class="track-card"
+                data-log-id="log-jordan-2"
+                data-trainee-key="jordan"
+                data-search="jordan lee workout incline dumbbell bench 52.5 kg 8 reps chest"
+              >
+                <div class="track-card-body">
+                  <div class="track-trainee-head">
+                    <div class="track-trainee-id">
+                      <div class="track-avatar-sm">
+                        <img
+                          src="../images/trainee-jordan.jpg"
+                          alt="Portrait of Jordan Lee"
+                          referrerpolicy="no-referrer"
+                          class="media-cover js-resilient-img"
+                          data-fallback-label="Jordan Lee"
+                        />
+                      </div>
+                      <div>
+                        <p class="track-trainee-name">Jordan Lee</p>
+                        <span class="progress-meta">Workout · 4 days ago</span>
+                      </div>
+                    </div>
+                    <span class="progress-metric font-mono">52.5 kg × 8 reps</span>
+                  </div>
+                  <h3 class="card-title">Incline Dumbbell &amp; Bench Session</h3>
+                  <p class="card-copy">
+                    Paused each bench rep cleanly on the chest. Last set felt heavy on rep 8 but kept elbows tucked.
+                  </p>
+                </div>
+                <div class="coach-feedback-box">
+                  <form class="coach-feedback-form" data-feedback-form="log-jordan-2">
+                    <input
+                      type="text"
+                      class="field-input"
+                      placeholder="Write coach feedback or next target..."
+                      aria-label="Coach feedback for Jordan Lee"
+                    />
+                    <button type="submit" class="btn btn-dark btn-sm">Send Note</button>
+                  </form>
+                </div>
+              </article>
+            </div>
+
+            <div id="track-empty" class="empty-state is-hidden">
+              <p class="card-copy">No trainee progress check-ins match that filter.</p>
+              <button type="button" id="reset-track-filters" class="btn btn-outline btn-sm">Show All Check-Ins</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Clean Spacious Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a href="../HOMEPAGE.html" class="footer-wordmark">TheGymBros</a>
+              <p class="footer-tagline">
+                Free fitness mentor-mentee community. Coach trainees, build workout plans, and track progress with zero platform fees.
+              </p>
+            </div>
+
+            <nav aria-label="Footer navigation" class="footer-links">
+              <a href="#overview">Overview</a>
+              <a href="#trainees">Trainee Network</a>
+              <a href="#workout-plan">Workout Plan</a>
+              <a href="#track-progress">Track Progress</a>
+              <a href="../HOMEPAGE.html" id="footer-logout-link">Log Out</a>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="footer-copy">© 2026 TheGymBros · Trainer Workspace</span>
+            <span class="footer-copy">Any external coaching or training stays strictly self-arranged.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Home button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="TRAINER.js" defer></script>
+  </body>
+</html>
