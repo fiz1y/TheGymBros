@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheGymBros — Client Workspace</title>
+    <meta
+      name="description"
+      content="Logged-in client dashboard on TheGymBros to view Coach Aliff Amjad's workout & diet plans, update your profile photo, search exercises/nutrition, and share progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="TRAINEE.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="../HOMEPAGE.html" class="brand-wordmark">TheGymBros</a>
+
+          <nav aria-label="Client navigation" class="header-nav">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#coach-plans" class="nav-link">Assigned Plans</a>
+            <a href="#progress" class="nav-link">Community Progress</a>
+            <a href="#exercise-search" class="nav-link">Exercise &amp; Diet Search</a>
+          </nav>
+
+          <div class="header-action">
+            <button type="button" id="open-profile-modal" class="btn btn-outline btn-sm" title="Edit Profile & Photo" style="gap: 0.5rem;">
+              <img
+                id="header-avatar"
+                src=""
+                alt="Your avatar"
+                style="width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: cover;"
+              />
+              <span id="client-name">Client</span> · <span class="user-role-meta">Client</span>
+            </button>
+            <a href="../HOMEPAGE.html" id="logout-link" class="btn btn-outline btn-sm">Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="site-main">
+        <!-- 1. Client Overview -->
+        <section id="overview" aria-labelledby="overview-heading" class="overview-section">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Client Workspace · Personal Trainer: Aliff Amjad bin Jefri</p>
+              <h1 id="overview-heading" class="hero-title">Follow Your Plan, Log Sessions &amp; Share Progress</h1>
+              <p class="hero-lead">
+                Review personalized workout and diet plans from Coach Amjad, log your weekly progress, and encourage fellow clients.
+              </p>
+            </div>
+
+            <div class="three-card-grid">
+              <article class="minimal-card">
+                <span class="stat-label">01. Active Fitness Goal</span>
+                <p class="stat-value" id="stat-goal">Muscle &amp; Strength</p>
+                <p class="card-copy">Click your profile in the top bar anytime to update your goal, bio, or photo.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">02. Personal Trainer</span>
+                <p class="stat-value">Aliff Amjad</p>
+                <p class="card-copy"><span id="stat-assigned-plans" class="font-mono">0</span> active workout/diet plans assigned to you.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">03. Workout Completion Rate</span>
+                <p class="stat-value font-mono"><span id="stat-completion-rate">100%</span></p>
+                <p class="card-copy"><span id="stat-posts" class="font-mono">0</span> personal progress logs recorded.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Personal Trainer & Assigned Plans -->
+        <section id="coach-plans" aria-labelledby="plans-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro-compact">
+              <p class="eyebrow">Coach Aliff Amjad's Guidance</p>
+              <h2 id="plans-heading" class="section-title">Your Workout &amp; Diet Plans</h2>
+            </div>
+
+            <div class="progress-split">
+              <article class="trainer-card trainer-card-active" style="grid-column: span 5;">
+                <div class="trainer-card-head">
+                  <div class="trainer-avatar-frame">
+                    <img
+                      id="coach-amjad-avatar"
+                      src="../images/trainer-alex.jpg"
+                      alt="Portrait of Personal Trainer Aliff Amjad bin Jefri"
+                      referrerpolicy="no-referrer"
+                      class="media-cover js-resilient-img"
+                      data-fallback-label="Aliff Amjad"
+                    />
+                  </div>
+                  <div>
+                    <h3 class="card-title" id="coach-amjad-name">Aliff Amjad bin Jefri</h3>
+                    <p class="trainer-meta">Personal Trainer &amp; Fitness Consultant</p>
+                    <p class="trainer-submeta">Sentul · Dedicated Coach</p>
+                  </div>
+                </div>
+                <p class="card-copy" id="coach-amjad-bio">
+                  Guiding your personalized workout splits, progressive overload targets, and daily nutrition habits.
+                </p>
+                <div class="trainer-card-foot">
+                  <span class="trainer-availability font-mono">Status: Active Coaching</span>
+                  <button type="button" id="edit-profile-shortcut" class="btn btn-dark btn-sm">Edit My Profile</button>
+                </div>
+              </article>
+
+              <div class="progress-feed-col" style="grid-column: span 7;">
+                <div class="progress-feed-head">
+                  <h3 class="topic-subhead">Plans Assigned to You</h3>
+                </div>
+                <div id="client-assigned-plans-list" class="progress-feed-list"></div>
+                <div id="client-plans-empty" class="empty-state is-hidden">
+                  <p class="card-copy">No plans assigned yet. Post a progress check-in below so Coach Amjad can tailor your next plan!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Public Community Progress Feed -->
+        <section id="progress" aria-labelledby="progress-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Public Community Journal · Post &amp; Comment</p>
+              <h2 id="progress-heading" class="section-title">Share &amp; Track Progress</h2>
+            </div>
+
+            <div class="progress-split">
+              <form id="progress-form" class="minimal-card progress-form-card" novalidate>
+                <h3 class="card-title">Log Workout or Diet Progress</h3>
+
+                <div>
+                  <span class="field-label">Category</span>
+                  <div class="three-col-fields" id="progress-category-switch">
+                    <button type="button" class="goal-toggle-btn is-selected" data-progress-cat="Workout">Workout</button>
+                    <button type="button" class="goal-toggle-btn" data-progress-cat="Diet">Diet</button>
+                    <button type="button" class="goal-toggle-btn" data-progress-cat="Endurance">Endurance</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="progress-title" class="field-label">Headline</label>
+                  <input
+                    id="progress-title"
+                    type="text"
+                    required
+                    placeholder="e.g., Hit 60kg Squats for 3 sets of 8"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="progress-metric" class="field-label">Sets, Reps, Weight or Calories</label>
+                  <input
+                    id="progress-metric"
+                    type="text"
+                    placeholder="e.g., 3 × 8 reps · 60 kg · 2,150 kcal"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="progress-status" class="field-label">Session Completion Status</label>
+                  <select id="progress-status" class="field-input">
+                    <option value="COMPLETED">Completed (Counts toward completion rate)</option>
+                    <option value="INCOMPLETE">Incomplete / Partial</option>
+                    <option value="CANCELLED">Cancelled (Excluded from rate)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="progress-note" class="field-label">Notes for Coach Amjad &amp; Community</label>
+                  <textarea
+                    id="progress-note"
+                    rows="3"
+                    required
+                    placeholder="Share how the session felt, energy levels, or ask Coach Amjad a question..."
+                    class="field-textarea"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for="progress-image" class="field-label">Progress Photo (optional)</label>
+                  <input id="progress-image" type="file" accept="image/*" class="field-file-input" />
+                  <div id="progress-image-preview-wrap" class="image-preview-wrap is-hidden">
+                    <img id="progress-image-preview" src="" alt="Selected progress preview" class="image-preview-thumb" />
+                    <button type="button" id="clear-progress-image" class="remove-post-btn">Remove photo</button>
+                  </div>
+                </div>
+
+                <p id="progress-error" role="alert" class="form-error is-hidden"></p>
+
+                <div class="progress-form-foot">
+                  <span class="muted-note">Visible to Coach Amjad &amp; fellow clients.</span>
+                  <button type="submit" class="btn btn-accent btn-sm">Post Progress</button>
+                </div>
+              </form>
+
+              <div class="progress-feed-col">
+                <div class="progress-feed-head">
+                  <h3 class="topic-subhead">Public Community Progress Feed</h3>
+                </div>
+
+                <div id="progress-feed" class="progress-feed-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Live Exercise & Nutrition Search (SerpApi) -->
+        <section id="exercise-search" aria-labelledby="search-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro-compact">
+              <p class="eyebrow">Live Fitness &amp; Nutrition Lookup</p>
+              <h2 id="search-heading" class="section-title">Search Exercises &amp; Calories</h2>
+            </div>
+
+            <form id="serpapi-search-form" style="display:flex; gap:0.625rem; max-width:36rem; margin-bottom:1.5rem;">
+              <input
+                id="serpapi-query"
+                type="search"
+                required
+                placeholder="e.g., barbell squat form cues or chicken breast protein"
+                class="field-input"
+              />
+              <button type="submit" class="btn btn-accent btn-sm">Search</button>
+            </form>
+
+            <div id="serpapi-results" class="progress-feed-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a href="../HOMEPAGE.html" class="footer-wordmark">TheGymBros</a>
+              <p class="footer-tagline">
+                Personal Trainer Workout Plan &amp; Health Progress Management System by Coach Aliff Amjad bin Jefri.
+              </p>
+            </div>
+
+            <nav aria-label="Footer navigation" class="footer-links">
+              <a href="#overview">Overview</a>
+              <a href="#coach-plans">Assigned Plans</a>
+              <a href="#progress">Community Progress</a>
+              <a href="#exercise-search">Exercise Search</a>
+              <a href="../HOMEPAGE.html" id="footer-logout-link">Log Out</a>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="footer-copy">© 2026 TheGymBros · Client Workspace</span>
+            <span class="footer-copy">Coached by Personal Trainer Aliff Amjad bin Jefri.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Edit Profile & Avatar Modal -->
+    <div id="profile-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(20,21,23,0.55); backdrop-filter:blur(2px);">
+      <div class="minimal-card" style="width:100%; max-width:28rem; gap:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:0.75rem;">
+          <h2 id="profile-modal-title" class="card-title">Edit Public Profile &amp; Photo</h2>
+          <button type="button" id="close-profile-modal" class="remove-post-btn" style="font-size:1.125rem;">✕</button>
+        </div>
+
+        <form id="profile-form" style="display:flex; flex-direction:column; gap:0.875rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <img id="profile-preview-img" src="" alt="Profile preview" style="width:4.5rem; height:4.5rem; border-radius:50%; object-fit:cover; border:2px solid var(--accent);" />
+            <div style="flex:1;">
+              <label for="profile-avatar-input" class="field-label">Change Profile Photo (Public)</label>
+              <input id="profile-avatar-input" type="file" accept="image/*" class="field-file-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="profile-name-input" class="field-label">Full Name</label>
+            <input id="profile-name-input" type="text" required class="field-input" />
+          </div>
+
+          <div>
+            <label for="profile-goal-select" class="field-label">Primary Fitness Goal</label>
+            <select id="profile-goal-select" class="field-input">
+              <option value="fat-loss">Fat Loss</option>
+              <option value="muscle">Muscle &amp; Strength</option>
+              <option value="endurance">Endurance</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="profile-bio-input" class="field-label">Public Bio / Training Focus</label>
+            <textarea id="profile-bio-input" rows="2" class="field-textarea"></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--line);">
+            <button type="button" id="cancel-profile-btn" class="btn btn-outline btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-accent btn-sm">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Home button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="TRAINEE.js" defer></script>
+  </body>
+</html>

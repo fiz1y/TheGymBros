@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheGymBros — Personal Trainer Workspace (Aliff Amjad)</title>
+    <meta
+      name="description"
+      content="Personal Trainer dashboard for Aliff Amjad bin Jefri to manage clients, assign workout and diet plans, and review client progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="TRAINER.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="../HOMEPAGE.html" class="brand-wordmark">TheGymBros</a>
+
+          <nav aria-label="Trainer navigation" class="header-nav">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#clients" class="nav-link">My Clients</a>
+            <a href="#workout-plan" class="nav-link">Workout &amp; Diet Plans</a>
+            <a href="#track-progress" class="nav-link">Client Progress Feed</a>
+          </nav>
+
+          <div class="header-action">
+            <button type="button" id="open-profile-modal" class="btn btn-outline btn-sm" title="Edit Profile & Photo" style="gap: 0.5rem;">
+              <img
+                id="header-avatar"
+                src=""
+                alt="Coach avatar"
+                style="width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: cover;"
+              />
+              <span id="trainer-name">Aliff Amjad</span> · <span class="user-role-meta">Trainer</span>
+            </button>
+            <a href="../HOMEPAGE.html" id="logout-link" class="btn btn-outline btn-sm">Log Out</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="site-main">
+        <!-- 1. Trainer Overview -->
+        <section id="overview" aria-labelledby="overview-heading" class="overview-section">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Personal Trainer Workspace · Aliff Amjad bin Jefri</p>
+              <h1 id="overview-heading" class="hero-title">Coach, Plan &amp; Track Client Progress</h1>
+              <p class="hero-lead">
+                Manage all registered clients, assign personalized workout routines and diet guidance, and leave coaching feedback on client progress logs.
+              </p>
+            </div>
+
+            <div class="three-card-grid">
+              <article class="minimal-card">
+                <span class="stat-label">01. Coaching Focus</span>
+                <p class="stat-value" id="stat-specialty">Strength, Fat Loss &amp; Endurance</p>
+                <p class="card-copy">Centralized client management for Personal Trainer Aliff Amjad.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">02. Registered Clients</span>
+                <p class="stat-value font-mono"><span id="stat-clients">0</span> Clients</p>
+                <p class="card-copy">Automatically synced whenever a new client signs up.</p>
+              </article>
+
+              <article class="minimal-card">
+                <span class="stat-label">03. Assigned Plans</span>
+                <p class="stat-value font-mono"><span id="stat-plans">0</span> Published</p>
+                <p class="card-copy">Workout routines, sets/reps, and nutrition suggestions.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. My Registered Clients -->
+        <section id="clients" aria-labelledby="clients-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-head-row">
+              <div>
+                <p class="eyebrow">Client Directory · Active Roster</p>
+                <h2 id="clients-heading" class="section-title">My Clients</h2>
+              </div>
+
+              <div class="filter-toolbar">
+                <div class="goal-filter-group" id="client-goal-filter" role="tablist" aria-label="Filter clients by goal">
+                  <button type="button" role="tab" aria-selected="true" class="filter-btn is-active" data-goal-filter="all">All</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="fat-loss">Fat Loss</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="muscle">Muscle</button>
+                  <button type="button" role="tab" aria-selected="false" class="filter-btn" data-goal-filter="endurance">Endurance</button>
+                </div>
+
+                <input
+                  id="client-search"
+                  type="search"
+                  placeholder="Search client name or goal..."
+                  aria-label="Search clients"
+                  class="search-input"
+                />
+              </div>
+            </div>
+
+            <div class="three-card-grid" id="client-grid"></div>
+
+            <div id="client-empty" class="empty-state is-hidden">
+              <p class="card-copy">No clients match that filter right now.</p>
+              <button type="button" id="reset-client-filters" class="btn btn-outline btn-sm">Reset Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Assign Workout & Diet Plan -->
+        <section id="workout-plan" aria-labelledby="plan-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">Coaching Prescriptions · Workout &amp; Nutrition</p>
+              <h2 id="plan-heading" class="section-title">Assign Workout or Diet Plan</h2>
+            </div>
+
+            <div class="progress-split">
+              <form id="plan-form" class="minimal-card progress-form-card" novalidate>
+                <h3 class="card-title">New Plan / Diet Suggestion</h3>
+
+                <div>
+                  <span class="field-label">Category</span>
+                  <div class="three-col-fields" id="plan-category-switch">
+                    <button type="button" class="goal-toggle-btn is-selected" data-plan-cat="Workout">Workout</button>
+                    <button type="button" class="goal-toggle-btn" data-plan-cat="Diet">Diet</button>
+                    <button type="button" class="goal-toggle-btn" data-plan-cat="Endurance">Endurance</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="plan-client" class="field-label">Assign to Client</label>
+                  <select id="plan-client" class="field-input"></select>
+                </div>
+
+                <div>
+                  <label for="plan-title" class="field-label">Plan Headline</label>
+                  <input
+                    id="plan-title"
+                    type="text"
+                    required
+                    placeholder="e.g., Push Day · Bench, OHP &amp; High-Protein Diet"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="plan-metric" class="field-label">Sets, Reps, Target Weight or Calories</label>
+                  <input
+                    id="plan-metric"
+                    type="text"
+                    placeholder="e.g., 4 × 8 reps · 90s rest · 2,000 kcal"
+                    class="field-input"
+                  />
+                </div>
+
+                <div>
+                  <label for="plan-note" class="field-label">Exercises, Form Cues &amp; Diet Notes</label>
+                  <textarea
+                    id="plan-note"
+                    rows="3"
+                    required
+                    placeholder="List suggested exercises, warm-up sets, form cues, or meal targets..."
+                    class="field-textarea"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label for="plan-image" class="field-label">Reference Photo / Form Guide (optional)</label>
+                  <input id="plan-image" type="file" accept="image/*" class="field-file-input" />
+                  <div id="plan-image-preview-wrap" class="image-preview-wrap is-hidden">
+                    <img id="plan-image-preview" src="" alt="Selected plan preview" class="image-preview-thumb" />
+                    <button type="button" id="clear-plan-image" class="remove-post-btn">Remove photo</button>
+                  </div>
+                </div>
+
+                <p id="plan-error" role="alert" class="form-error is-hidden"></p>
+
+                <div class="progress-form-foot">
+                  <span class="muted-note">Immediately visible on the client's dashboard.</span>
+                  <button type="submit" class="btn btn-accent btn-sm">Publish Plan</button>
+                </div>
+              </form>
+
+              <div class="progress-feed-col">
+                <div class="progress-feed-head">
+                  <h3 class="topic-subhead">Published Workout &amp; Diet Plans</h3>
+                </div>
+                <div id="plan-feed" class="progress-feed-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Track Client Progress & Leave Suggestions -->
+        <section id="track-progress" aria-labelledby="track-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-head-row">
+              <div>
+                <p class="eyebrow">Community Progress Feed · Coach Review</p>
+                <h2 id="track-heading" class="section-title">Client Progress &amp; Coach Suggestions</h2>
+              </div>
+
+              <div class="filter-toolbar">
+                <select id="progress-client-filter" class="field-input" style="height:40px; font-size:0.875rem;">
+                  <option value="all">All Clients</option>
+                </select>
+
+                <input
+                  id="progress-search"
+                  type="search"
+                  placeholder="Filter logs or exercise..."
+                  aria-label="Filter client progress logs"
+                  class="search-input"
+                />
+              </div>
+            </div>
+
+            <div class="two-card-grid" id="track-progress-grid"></div>
+
+            <div id="track-empty" class="empty-state is-hidden">
+              <p class="card-copy">No client progress posts match that filter.</p>
+              <button type="button" id="reset-track-filters" class="btn btn-outline btn-sm">Show All Posts</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a href="../HOMEPAGE.html" class="footer-wordmark">TheGymBros</a>
+              <p class="footer-tagline">
+                Personal Trainer Workspace for Aliff Amjad bin Jefri — client management, workout plans, diet guidance, and progress tracking.
+              </p>
+            </div>
+
+            <nav aria-label="Footer navigation" class="footer-links">
+              <a href="#overview">Overview</a>
+              <a href="#clients">My Clients</a>
+              <a href="#workout-plan">Workout &amp; Diet Plans</a>
+              <a href="#track-progress">Client Progress</a>
+              <a href="../HOMEPAGE.html" id="footer-logout-link">Log Out</a>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="footer-copy">© 2026 TheGymBros · Personal Trainer Workspace</span>
+            <span class="footer-copy">Aliff Amjad bin Jefri · Sentul</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Coach Profile & Avatar Modal -->
+    <div id="profile-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" style="position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(20,21,23,0.55); backdrop-filter:blur(2px);">
+      <div class="minimal-card" style="width:100%; max-width:28rem; gap:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:0.75rem;">
+          <h2 id="profile-modal-title" class="card-title">Edit Coach Profile &amp; Photo</h2>
+          <button type="button" id="close-profile-modal" class="remove-post-btn" style="font-size:1.125rem;">✕</button>
+        </div>
+
+        <form id="profile-form" style="display:flex; flex-direction:column; gap:0.875rem;">
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <img id="profile-preview-img" src="" alt="Coach profile preview" style="width:4.5rem; height:4.5rem; border-radius:50%; object-fit:cover; border:2px solid var(--accent);" />
+            <div style="flex:1;">
+              <label for="profile-avatar-input" class="field-label">Change Profile Photo</label>
+              <input id="profile-avatar-input" type="file" accept="image/*" class="field-file-input" />
+            </div>
+          </div>
+
+          <div>
+            <label for="profile-name-input" class="field-label">Display Name</label>
+            <input id="profile-name-input" type="text" required class="field-input" />
+          </div>
+
+          <div>
+            <label for="profile-bio-input" class="field-label">Coaching Bio (Shown to Clients)</label>
+            <textarea id="profile-bio-input" rows="2" class="field-textarea"></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--line);">
+            <button type="button" id="cancel-profile-btn" class="btn btn-outline btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-accent btn-sm">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Home button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="TRAINER.js" defer></script>
+  </body>
+</html>
