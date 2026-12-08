@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TheGymBros — Personal Trainer Workout Plan &amp; Health Progress System</title>
+    <meta
+      name="description"
+      content="TheGymBros: Personal Trainer Aliff Amjad bin Jefri's workout plan, diet guidance, and client health progress management platform."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="STYLE.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand-wordmark">TheGymBros</a>
+
+          <nav aria-label="Primary navigation" class="header-nav">
+            <a href="#how-it-works" class="nav-link">How It Works</a>
+            <a href="#diet" class="nav-link">How Diet Works</a>
+            <a href="#muscle" class="nav-link">Muscle &amp; Fat Loss</a>
+            <a href="#endurance" class="nav-link">Endurance</a>
+          </nav>
+
+          <div class="header-action">
+            <div id="header-guest" class="header-action">
+              <button type="button" class="btn btn-outline btn-sm" data-open-auth="login">Log In</button>
+              <button type="button" class="btn btn-dark btn-sm" data-open-auth="signup">Client Sign Up</button>
+            </div>
+            <div id="header-user" class="header-action is-hidden">
+              <a id="header-workspace-link" href="#" class="btn btn-accent btn-sm">My Workspace</a>
+              <span class="user-session-label">
+                <span id="header-user-name"></span> · <span id="header-user-role" class="user-role-meta"></span>
+              </span>
+              <button type="button" class="btn btn-outline btn-sm" id="header-logout-btn">Log Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" class="site-main">
+        <!-- 1. Hero Section -->
+        <section class="hero-section">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Personal Trainer Aliff Amjad bin Jefri · Client Portal</p>
+              <h1 class="hero-title">Structured Workout Plans, Diet Guidance &amp; Progress Tracking</h1>
+              <p class="hero-lead">
+                Register your client account to receive personalized workout and nutrition plans from Coach Amjad,
+                log your weekly training sessions, and share progress with the community.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn-accent btn-lg" data-open-auth="signup">
+                  Join as a Client
+                </button>
+                <a href="#diet" class="text-link-btn">Learn the 1-Min Basics ↓</a>
+              </div>
+            </div>
+
+            <div class="hero-media">
+              <div class="media-frame hero-media-frame">
+                <img
+                  src="images/hero-gym.jpg"
+                  alt="Athlete preparing for a training session inside a sunlit gym studio"
+                  referrerpolicy="no-referrer"
+                  class="media-cover js-resilient-img"
+                  data-fallback-label="TheGymBros Coaching"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. How It Works -->
+        <section id="how-it-works" aria-labelledby="how-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">How It Works</p>
+              <h2 id="how-heading" class="section-title">Simple by Design</h2>
+            </div>
+
+            <div class="three-card-grid">
+              <article class="minimal-card">
+                <h3 class="card-title">01. Create Your Client Profile</h3>
+                <p class="card-copy">Sign up with your fitness goal (Fat Loss, Muscle, or Endurance) and customize your profile photo.</p>
+              </article>
+
+              <article class="minimal-card">
+                <h3 class="card-title">02. Receive Tailored Plans</h3>
+                <p class="card-copy">Coach Amjad reviews your profile and assigns customized workout routines and diet targets.</p>
+              </article>
+
+              <article class="minimal-card">
+                <h3 class="card-title">03. Log &amp; Share Progress</h3>
+                <p class="card-copy">Track your sets, reps, and weights, get direct coach feedback, and support fellow clients.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3A. Fundamental 01: How Diet Works -->
+        <section id="diet" aria-labelledby="diet-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">1-Minute Fundamentals · 01. How Diet Works</p>
+              <h2 id="diet-heading" class="section-title">Calories Drive Weight Up or Down</h2>
+            </div>
+
+            <div class="topic-split">
+              <div class="topic-media-col">
+                <div class="media-frame topic-media-frame">
+                  <img
+                    src="images/diet-bowl.jpg"
+                    alt="Balanced whole-food meal bowl with salmon, sweet potatoes, quinoa, greens, and avocado representing measured calorie intake"
+                    referrerpolicy="no-referrer"
+                    class="media-cover js-resilient-img"
+                    data-fallback-label="01. How Diet Works"
+                  />
+                </div>
+              </div>
+
+              <div class="topic-info-col">
+                <p class="topic-lead">
+                  Cutting and bulking work purely on total calorie intake—whether you eat in a
+                  surplus or a deficit—regardless of the macro ratio.
+                </p>
+                <p class="topic-principle">Key Principle: Total Calories Decide Weight Direction</p>
+
+                <div class="topic-points">
+                  <article class="info-point-card">
+                    <h3 class="card-title">01. Calorie Deficit (Cutting)</h3>
+                    <p class="card-copy">
+                      Eat fewer calories than you burn (-300 to -500 kcal/day) so your body draws on
+                      stored energy and drops scale weight.
+                    </p>
+                  </article>
+
+                  <article class="info-point-card">
+                    <h3 class="card-title">02. Calorie Surplus (Bulking)</h3>
+                    <p class="card-copy">
+                      Eat more calories than you burn (+250 to +350 kcal/day) to supply extra fuel
+                      for building new size and weight.
+                    </p>
+                  </article>
+
+                  <article class="info-point-card">
+                    <h3 class="card-title">03. Pure Energy Math First</h3>
+                    <p class="card-copy">
+                      On the scale alone, 2,000 kcal from any food mix behaves like 2,000 kcal from
+                      another—total energy sets the direction first.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3B. Fundamental 02: Muscle Gain & Fat Loss -->
+        <section id="muscle" aria-labelledby="muscle-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">1-Minute Fundamentals · 02. Muscle Gain &amp; Fat Loss</p>
+              <h2 id="muscle-heading" class="section-title">Precise Macros &amp; Lifting Shape Your Body</h2>
+            </div>
+
+            <div class="topic-split">
+              <div class="topic-info-col">
+                <p class="topic-lead">
+                  Calories move the scale, but precise protein intake plus resistance training
+                  decide whether you build muscle or lose fat—not just weight.
+                </p>
+                <p class="topic-principle">Key Principle: Protein + Compound Lifts Protect &amp; Build Muscle</p>
+
+                <div class="topic-points">
+                  <article class="info-point-card">
+                    <h3 class="card-title">01. Hit Protein Precisely</h3>
+                    <p class="card-copy">
+                      Aim for 1.6–2.2g of protein per kg of bodyweight so a deficit burns fat while
+                      sparing lean muscle, or a surplus fuels growth.
+                    </p>
+                  </article>
+
+                  <article class="info-point-card">
+                    <h3 class="card-title">02. Balance Carbs &amp; Fats</h3>
+                    <p class="card-copy">
+                      Once protein is locked in, use carbs to power hard lifting sets and keep healthy
+                      fats around 20–30% for hormones and recovery.
+                    </p>
+                  </article>
+
+                  <article class="info-point-card">
+                    <h3 class="card-title">03. Progressive Overload</h3>
+                    <p class="card-copy">
+                      Add a rep or a small amount of weight every week or two so your muscles have a
+                      clear reason to adapt and grow stronger.
+                    </p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="topic-media-col">
+                <div class="media-frame topic-media-frame">
+                  <img
+                    src="images/muscle-training.jpg"
+                    alt="Athlete performing a controlled single-arm dumbbell row inside a sunlit minimalist strength studio"
+                    referrerpolicy="no-referrer"
+                    class="media-cover js-resilient-img"
+                    data-fallback-label="02. Muscle Gain &amp; Fat Loss"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <br />
+
+            <div class="exercise-grid-wrap">
+              <h3 class="topic-subhead">Simple Staple Exercises by Muscle Group</h3>
+              <div class="exercise-grid">
+                <article class="exercise-card">
+                  <span class="exercise-group">Chest &amp; Shoulders</span>
+                  <p class="exercise-list">Bench Press · Push-Ups · Overhead Press</p>
+                  <p class="exercise-note">Builds upper-body pushing strength and shoulder width.</p>
+                </article>
+
+                <article class="exercise-card">
+                  <span class="exercise-group">Back &amp; Biceps</span>
+                  <p class="exercise-list">Lat Pulldown · Dumbbell Row · Bicep Curl</p>
+                  <p class="exercise-note">Lat pulldowns widen the back; curls isolate the biceps cleanly.</p>
+                </article>
+
+                <article class="exercise-card">
+                  <span class="exercise-group">Legs &amp; Glutes</span>
+                  <p class="exercise-list">Squats · Romanian Deadlift · Walking Lunges</p>
+                  <p class="exercise-note">Hits quads, hamstrings, and glutes in three foundational patterns.</p>
+                </article>
+
+                <article class="exercise-card">
+                  <span class="exercise-group">Triceps &amp; Core</span>
+                  <p class="exercise-list">Tricep Pushdown · Plank Holds · Leg Raises</p>
+                  <p class="exercise-note">Supports pressing stability and keeps your trunk strong on compounds.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3C. Fundamental 03: Endurance & Overall Fitness -->
+        <section id="endurance" aria-labelledby="endurance-heading" class="section-block section-bordered">
+          <div class="container">
+            <div class="section-intro">
+              <p class="eyebrow">1-Minute Fundamentals · 03. Endurance &amp; Overall Fitness</p>
+              <h2 id="endurance-heading" class="section-title">Fuel Your Energy &amp; Train Stamina</h2>
+            </div>
+
+            <div class="topic-split">
+              <div class="topic-media-col">
+                <div class="media-frame topic-media-frame">
+                  <img
+                    src="images/endurance-run.jpg"
+                    alt="Endurance runner pacing steadily along a sunlit architectural outdoor track"
+                    referrerpolicy="no-referrer"
+                    class="media-cover js-resilient-img"
+                    data-fallback-label="03. Endurance &amp; Overall Fitness"
+                  />
+                </div>
+              </div>
+
+              <div class="topic-info-col">
+                <p class="topic-lead">
+                  What you eat defines the energy you bring to every session. Carbs, glucose, and
+                  electrolytes fuel output far faster than protein, paired with steady aerobic training.
+                </p>
+                <p class="topic-principle">Key Principle: Carbs + Glucose = Energy · Electrolytes = Hydration</p>
+
+                <div class="topic-points">
+                  <article class="info-point-card">
+                    <h3 class="card-title">01. Carbs &amp; Glucose = Fast Energy</h3>
+                    <p class="card-copy">
+                      Carbs (rice, oats, fruit, bread) convert quickly into blood glucose and muscle
+                      glycogen—delivering immediate energy far better than protein.
+                    </p>
+                  </article>
+
+                  <article class="info-point-card">
+                    <h3 class="card-title">02. Electrolytes Keep You Firing</h3>
+                    <p class="card-copy">
+                      Sweating drains sodium and potassium. Replacing electrolytes keeps fluid balance,
+                      nerve signals, and muscle contractions steady.
+                    </p>
+                  </article>
+
+                  <article class="info-point-card">
+                    <h3 class="card-title">03. Protein Repairs After Effort</h3>
+                    <p class="card-copy">
+                      While carbs fuel the session itself, moderate protein afterward repairs muscle
+                      fibers and keeps joints and tendons durable.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <br />
+
+            <div class="exercise-grid-wrap">
+              <h3 class="topic-subhead">Simple Exercises to Increase Endurance</h3>
+              <div class="three-card-grid">
+                <article class="exercise-card">
+                  <span class="exercise-group">Zone 2 Steady Cardio</span>
+                  <p class="exercise-list">Brisk Incline Walk · Easy Jog · Cycling</p>
+                  <p class="exercise-note">30–45 min at a conversational pace builds heart capacity without burnout.</p>
+                </article>
+
+                <article class="exercise-card">
+                  <span class="exercise-group">Interval Conditioning</span>
+                  <p class="exercise-list">Rowing Sprints · Bike Intervals · Tempo Runs</p>
+                  <p class="exercise-note">1–2 min hard effort followed by 1–2 min easy recovery raises VO2 max.</p>
+                </article>
+
+                <article class="exercise-card">
+                  <span class="exercise-group">Full-Body Work Capacity</span>
+                  <p class="exercise-list">Jump Rope · Kettlebell Swings · Sled Push</p>
+                  <p class="exercise-note">Builds muscular stamina and joint resilience for everyday fitness.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a href="#top" class="footer-wordmark">TheGymBros</a>
+              <p class="footer-tagline">
+                Personal Trainer Workout Plan &amp; Health Progress Management System by Coach Aliff Amjad bin Jefri.
+              </p>
+            </div>
+
+            <nav aria-label="Footer navigation" class="footer-links">
+              <a href="#how-it-works">How It Works</a>
+              <a href="#diet">How Diet Works</a>
+              <a href="#muscle">Muscle &amp; Fat Loss</a>
+              <a href="#endurance">Endurance</a>
+              <button type="button" class="footer-btn-link" data-open-auth="signup">Client Sign Up</button>
+              <button type="button" class="footer-btn-link" data-open-auth="login">Log In</button>
+            </nav>
+          </div>
+
+          <div class="footer-bottom">
+            <span class="footer-copy">© 2026 TheGymBros · Personal Training Management System</span>
+            <span class="footer-copy">Managed by Personal Trainer Aliff Amjad bin Jefri.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Client Sign Up & Member Log In Modal -->
+    <div id="auth-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow-tight">TheGymBros · Client &amp; Coach Access</p>
+            <h2 id="auth-modal-title" class="modal-title">Create Your Client Account</h2>
+          </div>
+          <button type="button" class="modal-close" id="auth-modal-close" aria-label="Close account dialog">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" id="auth-form-container">
+          <div class="two-switch" id="auth-mode-switch" role="tablist" aria-label="Authentication mode">
+            <button type="button" role="tab" aria-selected="true" class="switch-btn is-dark-active" data-auth-mode="signup">Client Sign Up</button>
+            <button type="button" role="tab" aria-selected="false" class="switch-btn" data-auth-mode="login">Log In</button>
+          </div>
+
+          <form id="signup-form" class="auth-form" novalidate>
+            <div class="two-col-fields">
+              <div>
+                <label for="signup-name" class="field-label">Full Name</label>
+                <input id="signup-name" type="text" required placeholder="Alex Rivera" class="field-input" />
+              </div>
+              <div>
+                <label for="signup-handle" class="field-label">Username</label>
+                <input id="signup-handle" type="text" required placeholder="@alexlifts" class="field-input" />
+              </div>
+            </div>
+
+            <div class="two-col-fields">
+              <div>
+                <label for="signup-email" class="field-label">Email</label>
+                <input id="signup-email" type="email" required placeholder="alex@example.com" class="field-input" />
+              </div>
+              <div>
+                <label for="signup-password" class="field-label">Password</label>
+                <input id="signup-password" type="password" required placeholder="6+ characters" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Primary Fitness Goal</span>
+              <div class="three-col-fields" id="signup-goal-switch">
+                <button type="button" class="goal-toggle-btn is-selected" data-signup-goal="fat-loss">Fat Loss</button>
+                <button type="button" class="goal-toggle-btn" data-signup-goal="muscle">Muscle</button>
+                <button type="button" class="goal-toggle-btn" data-signup-goal="endurance">Endurance</button>
+              </div>
+            </div>
+
+            <p id="signup-error" role="alert" class="form-error is-hidden"></p>
+
+            <div class="modal-foot">
+              <span class="modal-foot-note">Coached directly by Personal Trainer Aliff Amjad.</span>
+              <button type="submit" class="btn btn-accent btn-sm">Create Client Account</button>
+            </div>
+          </form>
+
+          <form id="login-form" class="auth-form is-hidden" novalidate>
+            <div>
+              <label for="login-identifier" class="field-label">Email or Username</label>
+              <input id="login-identifier" type="text" required placeholder="alex@example.com or @alexlifts" class="field-input" />
+            </div>
+            <div>
+              <label for="login-password" class="field-label">Password</label>
+              <input id="login-password" type="password" required placeholder="Enter your password" class="field-input" />
+            </div>
+            <p id="login-error" role="alert" class="form-error is-hidden"></p>
+            <div class="modal-foot">
+              <span class="modal-foot-note">New client? Switch to Client Sign Up above.</span>
+              <button type="submit" class="btn btn-dark btn-sm">Log In</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="auth-receipt" class="modal-body is-hidden">
+          <div class="receipt-top">
+            <svg class="receipt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <h3 class="receipt-heading" id="auth-receipt-heading"></h3>
+              <p class="receipt-copy" id="auth-receipt-copy"></p>
+            </div>
+          </div>
+          <div class="receipt-actions">
+            <a id="auth-go-workspace" href="trainee/TRAINEE.html" class="btn btn-accent btn-sm">Go to Workspace</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home button -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="FUNCTION.js" defer></script>
+  </body>
+</html>
